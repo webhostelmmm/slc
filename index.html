@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Library Council - MMMUT Gorakhpur</title>
+    <meta name="description" content="Student Library Council of Madan Mohan Malviya University of Technology, Gorakhpur - Empowering academic excellence through digital resources and innovative events">
+    <meta name="keywords" content="MMMUT, Student Library Council, Gorakhpur, Academic Resources, Events, Digital Library">
+    <meta name="author" content="SLC MMMUT">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <!-- Google OAuth Configuration -->
+    <script>
+        window.gapi_loaded = false;
+        window.google_client_id = 'your-google-client-id.apps.googleusercontent.com'; // Replace with your actual client ID
+        
+        function handleCredentialResponse(response) {
+            // This will be implemented in app.js
+            if (window.handleGoogleAuthResponse) {
+                window.handleGoogleAuthResponse(response);
+            }
+        }
+
+        function initializeGoogleAuth() {
+            if (typeof google !== 'undefined' && google.accounts) {
+                google.accounts.id.initialize({
+                    client_id: window.google_client_id,
+                    callback: handleCredentialResponse
+                });
+                window.gapi_loaded = true;
+            }
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            setTimeout(initializeGoogleAuth, 1000);
+        });
+    </script>
+
+    <!-- User Panel -->
+    <div id="userPanel" class="panel active">
+        <!-- User Navigation -->
+        <nav class="navbar user-navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="navbar-brand">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="brand-text">SLC MMMUT</span>
+                    </div>
+                    <div class="navbar-menu" id="userNavMenu">
+                        <a href="#" class="nav-link active" data-page="landing">Home</a>
+                        <a href="#" class="nav-link" data-page="user-dashboard">Dashboard</a>
+                        <a href="#" class="nav-link" data-page="events">Events</a>
+                        <a href="#" class="nav-link" data-page="resources">Resources</a>
+                        <a href="#" class="nav-link" data-page="library">Library</a>
+                        <a href="#" class="nav-link" data-page="parth-ai">PARTH AI</a>
+                        <a href="#" class="nav-link" data-page="forms">Forms</a>
+                        <a href="#" class="nav-link" data-page="about-slc">About SLC</a>
+                        <a href="#" class="nav-link" data-page="contact">Contact</a>
+                    </div>
+                    <div class="navbar-actions">
+                        <div class="user-profile hidden" id="userProfile">
+                            <div class="profile-dropdown">
+                                <img src="" alt="Profile" class="profile-image" id="profileImage">
+                                <span class="profile-name" id="profileName"></span>
+                                <i class="fas fa-chevron-down"></i>
+                                <div class="dropdown-menu">
+                                    <a href="#" data-page="user-profile"><i class="fas fa-user"></i> Profile</a>
+                                    <a href="#" id="userLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="auth-buttons" id="authButtons">
+                            <button class="btn btn--outline btn--sm" id="userLoginBtn">Login</button>
+                            <button class="btn btn--primary btn--sm" id="userRegisterBtn">Register</button>
+                            <a href="#" class="btn btn--secondary btn--sm" id="adminPanelBtn">Admin Panel</a>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-toggle" id="userMobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- User Pages -->
+        <main class="main-content">
+            <!-- Landing Page -->
+            <section id="landing" class="page active">
+                <div class="hero">
+                    <div class="container">
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <h1 class="hero-title">Student Library Council</h1>
+                                <h2 class="hero-subtitle">MMMUT Gorakhpur</h2>
+                                <p class="hero-description">
+                                    Empowering academic excellence through digital resources, innovative events, and collaborative learning experiences. 
+                                    Join our community of learners and explore the future of education at Madan Mohan Malviya University of Technology.
+                                </p>
+                                <div class="hero-actions">
+                                    <button class="btn btn--primary btn--lg" data-page="events">Explore Events</button>
+                                    <button class="btn btn--outline btn--lg" data-page="resources">Browse Resources</button>
+                                </div>
+                            </div>
+                            <div class="hero-visual">
+                                <div class="hero-stats">
+                                    <div class="stat-card">
+                                        <h3>1,234</h3>
+                                        <p>Active Students</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h3>45</h3>
+                                        <p>Events This Year</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h3>5,678</h3>
+                                        <p>Resources Downloaded</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="announcements-section">
+                    <div class="container">
+                        <h2 class="section-title">Latest Announcements</h2>
+                        <div class="announcements-grid" id="announcementsGrid"></div>
+                    </div>
+                </section>
+
+                <section class="featured-events-section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">Upcoming Events</h2>
+                            <button class="btn btn--outline" data-page="events">View All Events</button>
+                        </div>
+                        <div class="events-grid" id="featuredEventsGrid"></div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- User Dashboard -->
+            <section id="user-dashboard" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Your Dashboard</h1>
+                        <p class="page-description">Welcome back! Here's your academic overview.</p>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div class="stat-content">
+                                    <h3 id="userRegisteredEvents">0</h3>
+                                    <p>Registered Events</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-download"></i></div>
+                                <div class="stat-content">
+                                    <h3 id="userDownloads">0</h3>
+                                    <p>Downloads</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-bookmark"></i></div>
+                                <div class="stat-content">
+                                    <h3 id="userBookmarks">0</h3>
+                                    <p>Bookmarked</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                                <div class="stat-content">
+                                    <h3 id="userScore">0</h3>
+                                    <p>Activity Score</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recent-activity">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Recent Activity</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div class="activity-timeline" id="userActivityTimeline"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="upcoming-events">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3>Your Upcoming Events</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div id="userUpcomingEvents"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Page -->
+            <section id="events" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Events</h1>
+                        <p class="page-description">Discover and register for upcoming academic events and workshops</p>
+                    </div>
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search events..." class="form-control" id="eventSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <select class="form-control filter-select" id="eventCategory">
+                            <option value="">All Categories</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Training">Training</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Competition">Competition</option>
+                        </select>
+                        <select class="form-control filter-select" id="eventStatus">
+                            <option value="">All Events</option>
+                            <option value="open">Registration Open</option>
+                            <option value="closed">Registration Closed</option>
+                        </select>
+                    </div>
+                    <div class="events-list" id="eventsList"></div>
+                </div>
+            </section>
+
+            <!-- Resources Page -->
+            <section id="resources" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Academic Resources</h1>
+                        <p class="page-description">Access educational materials, study guides, and research resources</p>
+                    </div>
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search resources..." class="form-control" id="resourceSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <select class="form-control filter-select" id="resourceCategory">
+                            <option value="">All Categories</option>
+                            <option value="Academic Notes">Academic Notes</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Question Papers">Question Papers</option>
+                            <option value="Reference Books">Reference Books</option>
+                        </select>
+                        <select class="form-control filter-select" id="resourceType">
+                            <option value="">All Types</option>
+                            <option value="PDF">PDF</option>
+                            <option value="ZIP">ZIP</option>
+                            <option value="DOC">Document</option>
+                            <option value="PPT">Presentation</option>
+                        </select>
+                    </div>
+                    <div class="resources-grid" id="resourcesGrid"></div>
+                </div>
+            </section>
+
+            <!-- Library Page -->
+            <section id="library" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Digital Library</h1>
+                        <p class="page-description">Browse our extensive collection of books, journals, and publications</p>
+                    </div>
+                    <div class="search-filters">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search books..." class="form-control" id="bookSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <select class="form-control filter-select" id="bookCategory">
+                            <option value="">All Categories</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Electronics Engineering">Electronics Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                        </select>
+                        <select class="form-control filter-select" id="bookAvailability">
+                            <option value="">All Books</option>
+                            <option value="Available">Available</option>
+                            <option value="Checked Out">Checked Out</option>
+                            <option value="Reserved">Reserved</option>
+                        </select>
+                    </div>
+                    <div class="library-grid" id="libraryGrid"></div>
+                </div>
+            </section>
+
+            <!-- PARTH AI Page -->
+            <section id="parth-ai" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>PARTH AI Assistant</h1>
+                        <p class="page-description">Your intelligent academic companion for instant help and guidance</p>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-status">
+                                <div class="status-indicator online"></div>
+                                <span>PARTH is online and ready to help</span>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="btn btn--sm btn--outline" id="exportChat"><i class="fas fa-download"></i> Export</button>
+                                <button class="btn btn--sm btn--outline" id="clearChat"><i class="fas fa-trash"></i> Clear</button>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message..." class="form-control" id="chatInput" maxlength="500">
+                            <button class="btn btn--primary" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forms Page -->
+            <section id="forms" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Forms</h1>
+                        <p class="page-description">Submit various forms for feedback, requests, and applications</p>
+                    </div>
+                    <div class="forms-grid" id="formsGrid"></div>
+                </div>
+            </section>
+
+            <!-- About SLC Page -->
+            <section id="about-slc" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>About Student Library Council</h1>
+                        <p class="page-description">Meet our team and learn about our mission to enhance academic excellence</p>
+                    </div>
+                    <div class="about-grid">
+                        <div class="vision-mission">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                                    <p>To create a vibrant academic ecosystem that fosters learning, research, and innovation through accessible digital resources, comprehensive library services, and collaborative educational events that empower students to achieve academic excellence.</p>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                                    <p>Empowering MMMUT students with comprehensive library services, organizing educational events, maintaining a rich repository of academic resources, and providing innovative digital solutions to support learning and research endeavors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="achievements-section">
+                        <h2 class="section-title">Our Achievements</h2>
+                        <div class="achievements-timeline">
+                            <div class="achievement-item">
+                                <div class="achievement-icon"><i class="fas fa-award"></i></div>
+                                <div class="achievement-content">
+                                    <h4>Best Student Council 2024</h4>
+                                    <p>Recognized as the most active and innovative student council at MMMUT</p>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-icon"><i class="fas fa-users"></i></div>
+                                <div class="achievement-content">
+                                    <h4>1000+ Active Members</h4>
+                                    <p>Successfully built a community of over 1000 active student members</p>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-icon"><i class="fas fa-calendar"></i></div>
+                                <div class="achievement-content">
+                                    <h4>50+ Events Organized</h4>
+                                    <p>Organized more than 50 successful academic and cultural events</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-section">
+                        <h2 class="section-title">Our Team</h2>
+                        <div class="team-grid" id="teamGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Page -->
+            <section id="contact" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Contact Us</h1>
+                        <p class="page-description">Get in touch with the Student Library Council - We're here to help</p>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3>Contact Information</h3>
+                                    <div class="contact-items">
+                                        <div class="contact-item">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <div>
+                                                <strong>Address</strong>
+                                                <p>Central Library, Ground Floor<br>MMMUT, Gorakhpur<br>Uttar Pradesh - 273010</p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fas fa-phone"></i>
+                                            <div>
+                                                <strong>Phone</strong>
+                                                <p>+91-551-2273958</p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fas fa-envelope"></i>
+                                            <div>
+                                                <strong>Email</strong>
+                                                <p>slc@mmmut.ac.in</p>
+                                            </div>
+                                        </div>
+                                        <div class="contact-item">
+                                            <i class="fas fa-clock"></i>
+                                            <div>
+                                                <strong>Office Hours</strong>
+                                                <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="social-media">
+                                        <h4>Follow Us</h4>
+                                        <div class="social-links">
+                                            <a href="https://facebook.com/slcmmmut" target="_blank"><i class="fab fa-facebook"></i></a>
+                                            <a href="https://twitter.com/slc_mmmut" target="_blank"><i class="fab fa-twitter"></i></a>
+                                            <a href="https://instagram.com/slc_mmmut" target="_blank"><i class="fab fa-instagram"></i></a>
+                                            <a href="https://linkedin.com/company/slc-mmmut" target="_blank"><i class="fab fa-linkedin"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3>Send us a Message</h3>
+                                    <form id="contactForm">
+                                        <div class="form-group">
+                                            <label class="form-label" for="contactName">Name *</label>
+                                            <input type="text" class="form-control" id="contactName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="contactEmail">Email *</label>
+                                            <input type="email" class="form-control" id="contactEmail" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="contactSubject">Subject *</label>
+                                            <input type="text" class="form-control" id="contactSubject" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="contactMessage">Message *</label>
+                                            <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn--primary btn--full-width">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Profile Page -->
+            <section id="user-profile" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>My Profile</h1>
+                        <p class="page-description">Manage your account information and preferences</p>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="profile-card">
+                            <div class="card">
+                                <div class="card__body">
+                                    <div class="profile-avatar">
+                                        <img src="" alt="Profile" id="profileAvatar">
+                                        <button class="btn btn--sm btn--outline" id="changeAvatarBtn">Change Photo</button>
+                                    </div>
+                                    <form id="profileForm">
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileFormName">Full Name *</label>
+                                            <input type="text" class="form-control" id="profileFormName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileFormEmail">Email Address</label>
+                                            <input type="email" class="form-control" id="profileFormEmail" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileFormDepartment">Department</label>
+                                            <select class="form-control" id="profileFormDepartment">
+                                                <option value="">Select Department</option>
+                                                <option value="Computer Science Engineering">Computer Science Engineering</option>
+                                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                                <option value="Electronics & Communication Engineering">Electronics & Communication Engineering</option>
+                                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                                <option value="Civil Engineering">Civil Engineering</option>
+                                                <option value="Information Technology">Information Technology</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileFormYear">Academic Year</label>
+                                            <select class="form-control" id="profileFormYear">
+                                                <option value="">Select Year</option>
+                                                <option value="1st Year">1st Year</option>
+                                                <option value="2nd Year">2nd Year</option>
+                                                <option value="3rd Year">3rd Year</option>
+                                                <option value="Final Year">Final Year</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="profileFormPhone">Phone Number</label>
+                                            <input type="tel" class="form-control" id="profileFormPhone" placeholder="+91 xxxxxxxxxx">
+                                        </div>
+                                        <button type="submit" class="btn btn--primary btn--full-width">Update Profile</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="achievements-card">
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3><i class="fas fa-trophy"></i> Achievements & Badges</h3>
+                                </div>
+                                <div class="card__body">
+                                    <div class="achievements-grid" id="achievementsGrid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Student Library Council</h4>
+                        <p>Empowering academic excellence at MMMUT Gorakhpur through innovative library services, educational events, and digital resource management.</p>
+                        <div class="university-info">
+                            <p><strong>Madan Mohan Malviya University of Technology</strong></p>
+                            <p>Gorakhpur, Uttar Pradesh</p>
+                        </div>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" data-page="landing">Home</a></li>
+                            <li><a href="#" data-page="events">Events</a></li>
+                            <li><a href="#" data-page="resources">Resources</a></li>
+                            <li><a href="#" data-page="library">Library</a></li>
+                            <li><a href="#" data-page="parth-ai">PARTH AI</a></li>
+                            <li><a href="#" data-page="about-slc">About SLC</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact Information</h4>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-envelope"></i> slc@mmmut.ac.in</li>
+                            <li><i class="fas fa-phone"></i> +91-551-2273958</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Central Library, MMMUT</li>
+                            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM</li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Connect With Us</h4>
+                        <div class="social-links">
+                            <a href="https://facebook.com/slcmmmut" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://twitter.com/slc_mmmut" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https://instagram.com/slc_mmmut" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://linkedin.com/company/slc-mmmut" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                        <div class="newsletter">
+                            <h5>Newsletter</h5>
+                            <div class="newsletter-form">
+                                <input type="email" placeholder="Your email" class="form-control">
+                                <button class="btn btn--sm btn--primary">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Student Library Council, MMMUT Gorakhpur. All rights reserved. | <a href="#" target="_blank">Privacy Policy</a> | <a href="#" target="_blank">Terms of Service</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="panel admin-panel">
+        <!-- Admin Navigation -->
+        <nav class="navbar admin-navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="navbar-brand">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="brand-text">SLC Admin Panel</span>
+                    </div>
+                    <div class="navbar-menu" id="adminNavMenu">
+                        <a href="#" class="nav-link active" data-page="admin-dashboard">Dashboard</a>
+                        <a href="#" class="nav-link admin-only" data-page="admin-users">Users</a>
+                        <a href="#" class="nav-link" data-page="admin-events">Events</a>
+                        <a href="#" class="nav-link" data-page="admin-resources">Resources</a>
+                        <a href="#" class="nav-link" data-page="admin-announcements">Announcements</a>
+                        <a href="#" class="nav-link" data-page="admin-forms">Forms</a>
+                        <a href="#" class="nav-link admin-only" data-page="admin-analytics">Analytics</a>
+                        <a href="#" class="nav-link admin-only" data-page="admin-logs">Activity Logs</a>
+                        <a href="#" class="nav-link admin-only" data-page="admin-settings">Settings</a>
+                        <a href="#" class="nav-link" data-page="admin-help">Help & Instructions</a>
+                    </div>
+                    <div class="navbar-actions">
+                        <div class="admin-profile hidden" id="adminProfile">
+                            <div class="profile-dropdown">
+                                <img src="" alt="Admin" class="profile-image" id="adminProfileImage">
+                                <span class="profile-name" id="adminProfileName"></span>
+                                <span class="admin-role" id="adminRole"></span>
+                                <i class="fas fa-chevron-down"></i>
+                                <div class="dropdown-menu">
+                                    <a href="#" data-page="admin-profile"><i class="fas fa-user"></i> Profile</a>
+                                    <a href="#" data-page="admin-help"><i class="fas fa-question-circle"></i> Help</a>
+                                    <a href="#" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                                    <a href="#" id="userPanelBtn"><i class="fas fa-users"></i> User Panel</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Pages -->
+        <main class="main-content admin-content">
+            <!-- Admin Dashboard -->
+            <section id="admin-dashboard" class="page active">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Admin Dashboard</h1>
+                        <p class="page-description">System overview, statistics, and quick actions</p>
+                    </div>
+                    <div class="admin-stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary"><i class="fas fa-users"></i></div>
+                            <div class="stat-content">
+                                <h3 id="totalUsers">0</h3>
+                                <p>Total Users</p>
+                                <small id="activeUsersToday">0 active today</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success"><i class="fas fa-calendar"></i></div>
+                            <div class="stat-content">
+                                <h3 id="totalEvents">0</h3>
+                                <p>Total Events</p>
+                                <small id="activeEvents">0 active events</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning"><i class="fas fa-file-alt"></i></div>
+                            <div class="stat-content">
+                                <h3 id="totalResources">0</h3>
+                                <p>Resources</p>
+                                <small id="totalDownloads">0 downloads</small>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-content">
+                                <h3 id="monthlyGrowth">0%</h3>
+                                <p>Monthly Growth</p>
+                                <small>User registrations</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-dashboard-grid">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>User Activity Chart</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="userActivityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Recent Activities</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="activity-list" id="adminRecentActivities"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="actions-grid">
+                            <button class="btn btn--primary" onclick="showCreateEventModal()">
+                                <i class="fas fa-plus"></i> Create Event
+                            </button>
+                            <button class="btn btn--primary" onclick="showUploadResourceModal()">
+                                <i class="fas fa-upload"></i> Upload Resource
+                            </button>
+                            <button class="btn btn--primary" onclick="showCreateAnnouncementModal()">
+                                <i class="fas fa-bullhorn"></i> New Announcement
+                            </button>
+                            <button class="btn btn--outline" data-page="admin-help">
+                                <i class="fas fa-question-circle"></i> View Help
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Users -->
+            <section id="admin-users" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>User Management</h1>
+                        <p class="page-description">Manage student accounts, roles, and permissions</p>
+                    </div>
+                    <div class="admin-toolbar">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search users..." class="form-control" id="adminUserSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="toolbar-actions">
+                            <select class="form-control" id="userRoleFilter">
+                                <option value="">All Roles</option>
+                                <option value="user">User</option>
+                                <option value="executive">Executive</option>
+                                <option value="main_admin">Main Admin</option>
+                            </select>
+                            <select class="form-control" id="userDepartmentFilter">
+                                <option value="">All Departments</option>
+                                <option value="Computer Science Engineering">Computer Science</option>
+                                <option value="Mechanical Engineering">Mechanical</option>
+                                <option value="Electronics & Communication">Electronics</option>
+                                <option value="Civil Engineering">Civil</option>
+                            </select>
+                            <button class="btn btn--primary" id="addUserBtn"><i class="fas fa-plus"></i> Add User</button>
+                        </div>
+                    </div>
+                    <div class="users-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllUsers"></th>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Department</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Events -->
+            <section id="admin-events" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Event Management</h1>
+                        <p class="page-description">Create, manage, and monitor events and registrations</p>
+                    </div>
+                    <div class="admin-toolbar">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search events..." class="form-control" id="adminEventSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="toolbar-actions">
+                            <select class="form-control" id="adminEventStatus">
+                                <option value="">All Events</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="ongoing">Ongoing</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <select class="form-control" id="adminEventCategory">
+                                <option value="">All Categories</option>
+                                <option value="Academic">Academic</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Training">Training</option>
+                            </select>
+                            <button class="btn btn--primary" id="createEventBtn"><i class="fas fa-plus"></i> Create Event</button>
+                        </div>
+                    </div>
+                    <div class="admin-events-grid" id="adminEventsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Admin Resources -->
+            <section id="admin-resources" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Resource Management</h1>
+                        <p class="page-description">Upload, organize, and manage academic resources</p>
+                    </div>
+                    <div class="admin-toolbar">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search resources..." class="form-control" id="adminResourceSearch">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <div class="toolbar-actions">
+                            <select class="form-control" id="adminResourceCategory">
+                                <option value="">All Categories</option>
+                                <option value="Academic Notes">Academic Notes</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Question Papers">Question Papers</option>
+                                <option value="Reference Books">Reference Books</option>
+                            </select>
+                            <button class="btn btn--primary" id="uploadResourceBtn"><i class="fas fa-upload"></i> Upload Resource</button>
+                        </div>
+                    </div>
+                    <div class="admin-resources-grid" id="adminResourcesGrid"></div>
+                </div>
+            </section>
+
+            <!-- Admin Help & Instructions -->
+            <section id="admin-help" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Admin Help & Instructions</h1>
+                        <p class="page-description">Complete guide for administrators - roles, permissions, and usage instructions</p>
+                    </div>
+                    
+                    <div class="help-content">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-info-circle"></i> Role-Based Access Control</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="roles-grid">
+                                    <div class="role-card main-admin">
+                                        <h4><i class="fas fa-crown"></i> Main Admin</h4>
+                                        <p class="role-description">Full system access with all administrative privileges</p>
+                                        <ul class="permissions-list">
+                                            <li><i class="fas fa-check"></i> User management (add, edit, delete, assign roles)</li>
+                                            <li><i class="fas fa-check"></i> System analytics and reporting</li>
+                                            <li><i class="fas fa-check"></i> Activity logs and audit trails</li>
+                                            <li><i class="fas fa-check"></i> System settings and configuration</li>
+                                            <li><i class="fas fa-check"></i> All event and resource management</li>
+                                            <li><i class="fas fa-check"></i> Financial and sensitive data access</li>
+                                        </ul>
+                                        <div class="test-credentials">
+                                            <strong>Test Account:</strong>
+                                            <code>rajesh.kumar@mmmut.ac.in</code>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="role-card executive">
+                                        <h4><i class="fas fa-user-tie"></i> Executive</h4>
+                                        <p class="role-description">Limited administrative access for content management</p>
+                                        <ul class="permissions-list">
+                                            <li><i class="fas fa-check"></i> Event creation and management</li>
+                                            <li><i class="fas fa-check"></i> Resource upload and organization</li>
+                                            <li><i class="fas fa-check"></i> Announcement posting</li>
+                                            <li><i class="fas fa-check"></i> Form creation and management</li>
+                                            <li><i class="fas fa-times"></i> User management (view only)</li>
+                                            <li><i class="fas fa-times"></i> System analytics (limited view)</li>
+                                        </ul>
+                                        <div class="test-credentials">
+                                            <strong>Test Account:</strong>
+                                            <code>aarti.patel@mmmut.ac.in</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-book"></i> Feature Documentation</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="documentation-grid">
+                                    <div class="doc-section">
+                                        <h4>Dashboard Management</h4>
+                                        <ul>
+                                            <li>Monitor system statistics and user activity</li>
+                                            <li>View recent activities and system health</li>
+                                            <li>Access quick action buttons for common tasks</li>
+                                            <li>Review user engagement metrics and growth</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="doc-section">
+                                        <h4>Event Management</h4>
+                                        <ul>
+                                            <li>Create events with custom registration forms</li>
+                                            <li>Set capacity limits and registration deadlines</li>
+                                            <li>Monitor registrations and attendance</li>
+                                            <li>Send notifications to registered participants</li>
+                                            <li>Generate event reports and export data</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="doc-section">
+                                        <h4>Resource Management</h4>
+                                        <ul>
+                                            <li>Upload files with metadata and categorization</li>
+                                            <li>Set access permissions and availability</li>
+                                            <li>Track download statistics and user engagement</li>
+                                            <li>Version control for updated materials</li>
+                                            <li>Organize resources by department and subject</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="doc-section">
+                                        <h4>User Management (Main Admin Only)</h4>
+                                        <ul>
+                                            <li>View and search user accounts</li>
+                                            <li>Assign and modify user roles</li>
+                                            <li>Monitor user activity and engagement</li>
+                                            <li>Manage account status (active/inactive)</li>
+                                            <li>Export user data for reporting</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-lightbulb"></i> Best Practices & Tips</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="tips-grid">
+                                    <div class="tip-item">
+                                        <div class="tip-icon"><i class="fas fa-calendar-plus"></i></div>
+                                        <div class="tip-content">
+                                            <h5>Event Planning</h5>
+                                            <p>Create events at least 2 weeks in advance to allow proper promotion and registration. Always set realistic capacity limits and consider backup venues.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="tip-item">
+                                        <div class="tip-icon"><i class="fas fa-upload"></i></div>
+                                        <div class="tip-content">
+                                            <h5>Resource Upload</h5>
+                                            <p>Use descriptive titles and detailed descriptions. Tag resources appropriately for better searchability. Keep file sizes under 50MB for optimal performance.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="tip-item">
+                                        <div class="tip-icon"><i class="fas fa-users"></i></div>
+                                        <div class="tip-content">
+                                            <h5>User Engagement</h5>
+                                            <p>Regularly review user activity to identify engagement patterns. Send targeted announcements and create content based on user interests and feedback.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="tip-item">
+                                        <div class="tip-icon"><i class="fas fa-shield-alt"></i></div>
+                                        <div class="tip-content">
+                                            <h5>Security</h5>
+                                            <p>Always log out after admin sessions. Review activity logs regularly. Never share admin credentials and use strong passwords.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="faq-list">
+                                    <div class="faq-item">
+                                        <h5>How do I reset a user's password?</h5>
+                                        <p>Navigate to User Management, find the user, and click "Reset Password". The user will receive an email with reset instructions.</p>
+                                    </div>
+                                    
+                                    <div class="faq-item">
+                                        <h5>Can I edit an event after it's published?</h5>
+                                        <p>Yes, you can edit event details, but be cautious about changing fundamental aspects like date/time as registered users will be affected.</p>
+                                    </div>
+                                    
+                                    <div class="faq-item">
+                                        <h5>How do I handle event registration issues?</h5>
+                                        <p>Check the event capacity, registration deadline, and user permissions. You can manually register users if needed through the event management panel.</p>
+                                    </div>
+                                    
+                                    <div class="faq-item">
+                                        <h5>What file formats are supported for resources?</h5>
+                                        <p>PDF, DOC, DOCX, PPT, PPTX, ZIP, and image formats (JPG, PNG) are supported. Maximum file size is 50MB per resource.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3><i class="fas fa-headset"></i> Support & Contact</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="support-grid">
+                                    <div class="support-item">
+                                        <h5><i class="fas fa-envelope"></i> Technical Support</h5>
+                                        <p>For technical issues and system problems:</p>
+                                        <p><strong>Email:</strong> tech-support@slc.mmmut.ac.in</p>
+                                        <p><strong>Response Time:</strong> 24-48 hours</p>
+                                    </div>
+                                    
+                                    <div class="support-item">
+                                        <h5><i class="fas fa-phone"></i> Administrative Help</h5>
+                                        <p>For administrative queries and guidance:</p>
+                                        <p><strong>Phone:</strong> +91-551-2273958 (Ext: 123)</p>
+                                        <p><strong>Hours:</strong> Mon-Fri, 9:00 AM - 5:00 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="emergency-contact">
+                                    <h5><i class="fas fa-exclamation-triangle"></i> Emergency Contact</h5>
+                                    <p>For critical system issues affecting user access:</p>
+                                    <p><strong>Emergency Hotline:</strong> +91-9876543210 (Available 24/7)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Analytics -->
+            <section id="admin-analytics" class="page">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>System Analytics</h1>
+                        <p class="page-description">Detailed analytics, reports, and insights</p>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Monthly User Activity</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 400px;">
+                                    <canvas id="monthlyActivityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Event Registration Trends</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="eventRegistrationsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- User Login Modal -->
+    <div class="modal hidden" id="userLoginModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Login</h3>
+                <button class="modal-close" id="closeUserLoginModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="userLoginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="userLoginEmail">Email Address</label>
+                        <input type="email" class="form-control" id="userLoginEmail" placeholder="your.email@mmmut.ac.in" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="userLoginPassword">Password</label>
+                        <input type="password" class="form-control" id="userLoginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    <div class="auth-divider"><span>or</span></div>
+                    <button type="button" class="btn btn--outline btn--full-width" id="googleLoginBtn">
+                        <i class="fab fa-google"></i> Continue with Google
+                    </button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="showRegisterModal">Don't have an account? Register here</a>
+                    <br><a href="#" id="forgotPasswordLink">Forgot your password?</a>
+                </div>
+                <div class="demo-credentials">
+                    <small><strong>Demo Account:</strong> priya.sharma@mmmut.ac.in (any password)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Register Modal -->
+    <div class="modal hidden" id="userRegisterModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Student Registration</h3>
+                <button class="modal-close" id="closeUserRegisterModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="userRegisterForm">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Full Name *</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">Email Address *</label>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="your.email@mmmut.ac.in" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Password *</label>
+                        <input type="password" class="form-control" id="registerPassword" minlength="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerConfirmPassword">Confirm Password *</label>
+                        <input type="password" class="form-control" id="registerConfirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerDepartment">Department *</label>
+                        <select class="form-control" id="registerDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science Engineering">Computer Science Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Electronics & Communication Engineering">Electronics & Communication Engineering</option>
+                            <option value="Electrical Engineering">Electrical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="registerYear">Academic Year *</label>
+                        <select class="form-control" id="registerYear" required>
+                            <option value="">Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="Final Year">Final Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="showLoginModal">Already have an account? Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal hidden" id="adminLoginModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button class="modal-close" id="closeAdminLoginModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="adminLoginEmail">Admin Email</label>
+                        <input type="email" class="form-control" id="adminLoginEmail" placeholder="admin@mmmut.ac.in" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="adminLoginPassword">Password</label>
+                        <input type="password" class="form-control" id="adminLoginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login as Admin</button>
+                </form>
+                <div class="auth-links">
+                    <a href="#" id="backToUserPanel">Back to User Panel</a>
+                </div>
+                <div class="demo-credentials">
+                    <small><strong>Demo Accounts:</strong></small><br>
+                    <small>Main Admin: rajesh.kumar@mmmut.ac.in</small><br>
+                    <small>Executive: aarti.patel@mmmut.ac.in</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Details Modal -->
+    <div class="modal hidden" id="eventDetailsModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Event Details</h3>
+                <button class="modal-close" id="closeEventDetailsModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="eventDetailsBody"></div>
+        </div>
+    </div>
+
+    <!-- Form Submission Modal -->
+    <div class="modal hidden" id="formModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3 id="formModalTitle">Form</h3>
+                <button class="modal-close" id="closeFormModal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="formModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
