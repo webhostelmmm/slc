@@ -4,7 +4,7 @@
 // Configuration and Constants
 const CONFIG = {
     GOOGLE_CLIENT_ID: 'your-google-client-id-here.googleusercontent.com',
-    API_BASE_URL: 'https://api.slc.mmmut.ac.in',
+    API_BASE_URL: 'http://127.0.0.1:8000',
     UPLOAD_MAX_SIZE: 10 * 1024 * 1024, // 10MB
     PAGINATION_SIZE: 12,
     CHAT_MESSAGES_LIMIT: 100,
@@ -12,259 +12,37 @@ const CONFIG = {
     NOTIFICATION_TIMEOUT: 5000 // 5 seconds
 };
 
-// Sample Data - This would typically come from a backend API
-const sampleData = {
-    users: [
-        {
-            id: "user1",
-            name: "Priya Sharma",
-            email: "priya.sharma@mmmut.ac.in",
-            role: "user",
-            login_method: "google",
-            created_at: "2024-08-15T10:30:00Z",
-            profile_image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
-            department: "Computer Science Engineering",
-            year: "3rd Year",
-            phone: "+91 9876543210",
-            registration_number: "2022CSE045",
-            notifications_enabled: true,
-            registered_events: ["event1", "event2"],
-            bookmarked_resources: ["resource1", "resource3"],
-            activity_score: 85,
-            achievements: ["Early Bird", "Resource Explorer", "Active Participant"]
-        },
-        {
-            id: "admin1",
-            name: "Dr. Rajesh Kumar",
-            email: "rajesh.kumar@mmmut.ac.in",
-            role: "main_admin",
-            login_method: "email",
-            created_at: "2024-01-10T09:00:00Z",
-            profile_image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-            department: "Library Administration",
-            designation: "Chief Librarian",
-            phone: "+91 9876543212",
-            employee_id: "EMP001",
-            permissions: ["all"]
-        },
-        {
-            id: "admin2",
-            name: "Aarti Patel",
-            email: "aarti.patel@mmmut.ac.in",
-            role: "executive",
-            login_method: "email",
-            created_at: "2024-02-15T14:20:00Z",
-            profile_image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-            department: "Information Technology",
-            year: "Final Year",
-            phone: "+91 9876543213",
-            employee_id: "EMP002",
-            permissions: ["events", "resources", "announcements"]
-        }
-    ],
+// API Helper
+async function apiRequest(endpoint, method = 'GET', body = null) {
+    const headers = new Headers();
+    headers.append('Content-Type', 'application/json');
 
-    events: [
-        {
-            id: "event1",
-            title: "Annual Library Week 2025",
-            description: "A week-long celebration of knowledge and learning featuring workshops on digital literacy, research methodology, and information management.",
-            detailed_description: "The Annual Library Week is MMMUT's flagship academic event, bringing together students, faculty, and industry professionals to celebrate the importance of libraries in modern education.",
-            start_time: "2025-09-15T09:00:00Z",
-            end_time: "2025-09-20T17:00:00Z",
-            location: "Central Library & Conference Hall, MMMUT",
-            capacity: 250,
-            registered: 187,
-            waitlist: 23,
-            category: "Academic",
-            image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=300&fit=crop",
-            registration_open: true,
-            registration_deadline: "2025-09-10T23:59:59Z",
-            organizer: "Student Library Council",
-            tags: ["library", "academic", "workshop", "digital literacy", "research"],
-            registration_fee: 0,
-            certificates: true,
-            speakers: [
-                {name: "Dr. Arvind Sharma", designation: "Director, National Digital Library"},
-                {name: "Prof. Meera Gupta", designation: "IIT Delhi"},
-                {name: "Mr. Suresh Patel", designation: "Infosys Knowledge Management"}
-            ]
-        },
-        {
-            id: "event2",
-            title: "Research Paper Writing & Publication Workshop",
-            description: "Master the art of academic writing with this comprehensive workshop covering research methodology, paper structure, citation styles, and publication strategies.",
-            start_time: "2025-09-10T14:00:00Z",
-            end_time: "2025-09-10T18:00:00Z",
-            location: "Seminar Hall A, Main Academic Building",
-            capacity: 80,
-            registered: 76,
-            waitlist: 15,
-            category: "Workshop",
-            image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&h=300&fit=crop",
-            registration_open: true,
-            registration_fee: 50,
-            certificates: true
-        },
-        {
-            id: "event3",
-            title: "Digital Resources & Database Training",
-            description: "Comprehensive training on accessing and utilizing digital library resources, scholarly databases, and e-journals.",
-            start_time: "2025-09-05T10:00:00Z",
-            end_time: "2025-09-05T13:00:00Z",
-            location: "Computer Lab 2, IT Building",
-            capacity: 40,
-            registered: 38,
-            waitlist: 8,
-            category: "Training",
-            image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=300&fit=crop",
-            registration_open: true,
-            registration_fee: 0
-        }
-    ],
+    const token = localStorage.getItem('slc_access_token');
+    if (token) {
+        headers.append('Authorization', `Bearer ${token}`);
+    }
 
-    resources: [
-        {
-            id: "resource1",
-            title: "Engineering Mathematics Complete Guide",
-            description: "Comprehensive study material covering all topics in Engineering Mathematics for first and second year students.",
-            category: "Academic Notes",
-            subcategory: "Mathematics",
-            file_type: "PDF",
-            file_size: "4.7 MB",
-            downloads: 2847,
-            bookmarks: 456,
-            rating: 4.8,
-            upload_date: "2024-07-20T11:30:00Z",
-            tags: ["Mathematics", "Engineering", "Calculus", "First Year", "Second Year"],
-            version: "3.2",
-            uploader: "Dr. A.K. Singh",
-            access_level: "all"
-        },
-        {
-            id: "resource2",
-            title: "Data Structures & Algorithms Handbook",
-            description: "Complete handbook for computer science students covering all fundamental data structures and algorithms.",
-            category: "Programming",
-            subcategory: "Computer Science",
-            file_type: "PDF",
-            file_size: "6.3 MB",
-            downloads: 1892,
-            bookmarks: 345,
-            rating: 4.9,
-            upload_date: "2024-08-10T16:45:00Z",
-            tags: ["DSA", "Programming", "Computer Science", "Algorithms"],
-            version: "2.1",
-            uploader: "Prof. R.K. Verma"
-        }
-    ],
+    const config = {
+        method: method,
+        headers: headers,
+    };
 
-    library_books: [
-        {
-            id: "book1",
-            title: "Introduction to Algorithms",
-            author: "Thomas H. Cormen, Charles E. Leiserson",
-            isbn: "978-0262033848",
-            category: "Computer Science",
-            availability: "Available",
-            location: "CS Section - Shelf A4",
-            image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&h=400&fit=crop",
-            copies_total: 8,
-            copies_available: 5,
-            rating: 4.8,
-            description: "Comprehensive guide to algorithms and data structures"
-        },
-        {
-            id: "book2",
-            title: "Engineering Mechanics",
-            author: "R.S. Khurmi, J.K. Gupta",
-            isbn: "978-8121925785",
-            category: "Mechanical Engineering",
-            availability: "Checked Out",
-            location: "ME Section - Shelf B2",
-            due_date: "2024-09-01",
-            image: "https://images.unsplash.com/photo-1589998059171-988d887df646?w=300&h=400&fit=crop",
-            copies_total: 6,
-            copies_available: 0,
-            rating: 4.5
-        }
-    ],
+    if (body) {
+        config.body = JSON.stringify(body);
+    }
 
-    announcements: [
-        {
-            id: "ann1",
-            title: "Extended Library Hours During Mid-Semester Examinations",
-            content: "The Central Library will extend its operating hours during the mid-semester examination period from September 1-15, 2025.",
-            date: "2024-08-20T10:00:00Z",
-            priority: "high",
-            author: "Dr. Rajesh Kumar Singh",
-            category: "Important Notice",
-            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=300&fit=crop"
-        },
-        {
-            id: "ann2",
-            title: "New E-Books Collection Available",
-            content: "Over 750 new e-books have been added to our digital collection covering various engineering disciplines.",
-            date: "2024-08-18T14:30:00Z",
-            priority: "medium",
-            author: "Ms. Priya Agarwal",
-            category: "Library Update",
-            image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=300&fit=crop"
+    try {
+        const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, config);
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || 'API request failed');
         }
-    ],
-
-    forms: [
-        {
-            id: "form1",
-            title: "Event Feedback Form",
-            description: "Please share your valuable feedback about the events you attended.",
-            category: "Feedback",
-            status: "active",
-            submissions: 89,
-            fields: [
-                {name: "event_name", type: "select", required: true, label: "Event Name", options: ["Annual Library Week 2025", "Research Paper Writing Workshop", "Digital Resources Training"]},
-                {name: "overall_rating", type: "rating", required: true, label: "Overall Rating", max: 5},
-                {name: "feedback", type: "textarea", required: true, label: "Your Feedback"}
-            ]
-        },
-        {
-            id: "form2",
-            title: "Library Resource Request Form",
-            description: "Request new books, journals, or digital resources for the library collection.",
-            category: "Request",
-            status: "active",
-            submissions: 45,
-            fields: [
-                {name: "resource_type", type: "select", required: true, label: "Resource Type", options: ["Physical Book", "E-Book", "Journal/Magazine", "Software"]},
-                {name: "title", type: "text", required: true, label: "Title"},
-                {name: "justification", type: "textarea", required: true, label: "Justification for Request"}
-            ]
-        }
-    ],
-
-    slc_members: [
-        {
-            id: "member1",
-            name: "Arjun Singh Chauhan",
-            position: "President",
-            department: "Computer Science Engineering",
-            year: "Final Year",
-            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face",
-            bio: "Passionate leader dedicated to enhancing library services and promoting digital literacy among students.",
-            email: "president@slc.mmmut.ac.in",
-            achievements: ["Best Student Leader 2024", "Excellence in Event Management"]
-        },
-        {
-            id: "member2",
-            name: "Priya Sharma",
-            position: "Vice President",
-            department: "Electronics & Communication Engineering",
-            year: "3rd Year",
-            image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face",
-            bio: "Innovative thinker focused on modernizing library resources and creating inclusive learning environments.",
-            email: "vicepresident@slc.mmmut.ac.in"
-        }
-    ]
-};
+        return response.json();
+    } catch (error) {
+        console.error('API Request Error:', error);
+        throw error;
+    }
+}
 
 // Application State Management
 class AppState {
@@ -346,115 +124,71 @@ class AuthManager {
         }
     }
 
-    handleGoogleSignIn(response) {
+    async handleGoogleSignIn(response) {
         try {
-            const profile = this.parseJwtToken(response.credential);
-            const user = this.createUserFromGoogleProfile(profile);
-            this.setCurrentUser(user);
+            const token = response.credential;
+            const data = await apiRequest('/api/auth/login/google', 'POST', { token });
+            localStorage.setItem('slc_access_token', data.access_token);
+            await this.fetchCurrentUser();
             this.showNotification('Login successful!', 'success');
             this.redirectAfterLogin();
         } catch (error) {
             console.error('Google sign-in error:', error);
-            this.showNotification('Google sign-in failed', 'error');
+            this.showNotification(error.message || 'Google sign-in failed', 'error');
         }
-    }
-
-    parseJwtToken(token) {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
-        return JSON.parse(jsonPayload);
-    }
-
-    createUserFromGoogleProfile(profile) {
-        return {
-            id: 'google_' + profile.sub,
-            name: profile.name,
-            email: profile.email,
-            profile_image: profile.picture,
-            login_method: 'google',
-            role: 'user',
-            created_at: new Date().toISOString(),
-            department: '',
-            year: ''
-        };
     }
 
     async loginWithEmail(email, password) {
         try {
-            // Simulate API call
-            await this.delay(1000);
+            const formData = new URLSearchParams();
+            formData.append('username', email);
+            formData.append('password', password);
 
-            // Check against sample users
-            const user = this.findUserByEmail(email);
-            if (user && this.validatePassword(password)) {
-                this.setCurrentUser(user);
-                this.showNotification('Login successful!', 'success');
-                this.redirectAfterLogin();
-                return true;
-            } else {
-                this.showNotification('Invalid credentials', 'error');
-                return false;
+            const response = await fetch(`${CONFIG.API_BASE_URL}/api/auth/login/email`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData,
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.detail || 'Login failed');
             }
+
+            const data = await response.json();
+            localStorage.setItem('slc_access_token', data.access_token);
+            await this.fetchCurrentUser();
+            this.showNotification('Login successful!', 'success');
+            this.redirectAfterLogin();
+            return true;
         } catch (error) {
             console.error('Email login error:', error);
-            this.showNotification('Login failed', 'error');
+            this.showNotification(error.message || 'Login failed', 'error');
             return false;
         }
     }
 
     async registerWithEmail(userData) {
         try {
-            // Simulate API call
-            await this.delay(1500);
-
-            // Check if email already exists
-            if (this.findUserByEmail(userData.email)) {
-                this.showNotification('Email already registered', 'error');
-                return false;
-            }
-
-            // Create new user
-            const newUser = {
-                id: 'user_' + Date.now(),
-                name: `${userData.firstName} ${userData.lastName}`,
-                email: userData.email,
-                department: userData.department,
-                year: userData.year,
-                roll_number: userData.rollNumber,
-                login_method: 'email',
-                role: 'user',
-                created_at: new Date().toISOString(),
-                profile_image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
-                registered_events: [],
-                bookmarked_resources: [],
-                activity_score: 0,
-                achievements: []
-            };
-
-            // Add to sample data (in real app, this would be saved to database)
-            sampleData.users.push(newUser);
-
-            this.setCurrentUser(newUser);
-            this.showNotification('Registration successful! Welcome to SLC!', 'success');
-            this.redirectAfterLogin();
+            await apiRequest('/api/auth/register', 'POST', userData);
+            // After successful registration, log the user in
+            await this.loginWithEmail(userData.email, userData.password);
             return true;
         } catch (error) {
             console.error('Registration error:', error);
-            this.showNotification('Registration failed', 'error');
+            this.showNotification(error.message || 'Registration failed', 'error');
             return false;
         }
     }
 
-    findUserByEmail(email) {
-        return sampleData.users.find(user => user.email.toLowerCase() === email.toLowerCase());
-    }
-
-    validatePassword(password) {
-        // In real app, this would check against hashed password
-        return password.length >= 6;
+    async fetchCurrentUser() {
+        try {
+            const user = await apiRequest('/api/users/me');
+            this.setCurrentUser(user);
+        } catch (error) {
+            console.error('Failed to fetch current user:', error);
+            this.logout();
+        }
     }
 
     setCurrentUser(user) {
@@ -638,9 +372,20 @@ class PageManager {
 // Events Manager
 class EventsManager {
     constructor() {
-        this.events = sampleData.events;
-        this.filteredEvents = [...this.events];
+        this.events = [];
+        this.filteredEvents = [];
         this.currentFilters = {};
+        this.loadEvents();
+    }
+
+    async loadEvents() {
+        try {
+            this.events = await apiRequest('/api/events/');
+            this.filterEvents();
+        } catch (error) {
+            console.error('Failed to load events:', error);
+            authManager.showNotification('Failed to load events', 'error');
+        }
     }
 
     renderEvents(containerId = 'eventsGrid') {
@@ -704,16 +449,16 @@ class EventsManager {
 
     isEventRegistered(eventId) {
         const user = appState.getState('currentUser');
-        return user && user.registered_events && user.registered_events.includes(eventId);
+        return user && user.registered_events && user.registered_events.some(event => event.id === eventId);
     }
 
     attachEventListeners(container) {
         // Event registration buttons
         container.querySelectorAll('.register-event-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', async (e) => {
                 e.stopPropagation();
                 const eventId = btn.dataset.eventId;
-                this.handleEventRegistration(eventId);
+                await this.handleEventRegistration(eventId);
             });
         });
 
@@ -726,40 +471,22 @@ class EventsManager {
         });
     }
 
-    handleEventRegistration(eventId) {
+    async handleEventRegistration(eventId) {
         const user = appState.getState('currentUser');
         if (!user) {
             authManager.showNotification('Please login to register for events', 'warning');
             return;
         }
 
-        if (this.isEventRegistered(eventId)) {
-            authManager.showNotification('You are already registered for this event', 'info');
-            return;
+        try {
+            const updatedEvent = await apiRequest(`/api/events/${eventId}/register`, 'POST');
+            authManager.showNotification(`Successfully registered for "${updatedEvent.title}"!`, 'success');
+            // Refresh current user and events
+            await authManager.fetchCurrentUser();
+            await this.loadEvents();
+        } catch (error) {
+            authManager.showNotification(error.message || 'Failed to register for event', 'error');
         }
-
-        const event = this.events.find(e => e.id === eventId);
-        if (!event) return;
-
-        // Check capacity
-        if (event.registered >= event.capacity) {
-            authManager.showNotification('Event is full. You have been added to the waitlist.', 'warning');
-            return;
-        }
-
-        // Register user for event
-        if (!user.registered_events) user.registered_events = [];
-        user.registered_events.push(eventId);
-        event.registered++;
-
-        // Update state
-        appState.setState('currentUser', user);
-
-        // Show success message
-        authManager.showNotification(`Successfully registered for "${event.title}"!`, 'success');
-
-        // Refresh events display
-        this.renderEvents();
     }
 
     showEventDetails(eventId) {
@@ -914,8 +641,19 @@ class EventsManager {
 // Resources Manager
 class ResourcesManager {
     constructor() {
-        this.resources = sampleData.resources;
-        this.filteredResources = [...this.resources];
+        this.resources = [];
+        this.filteredResources = [];
+        this.loadResources();
+    }
+
+    async loadResources() {
+        try {
+            this.resources = await apiRequest('/api/resources/');
+            this.filterResources();
+        } catch (error) {
+            console.error('Failed to load resources:', error);
+            authManager.showNotification('Failed to load resources', 'error');
+        }
     }
 
     renderResources(containerId = 'resourcesGrid') {
@@ -982,7 +720,7 @@ class ResourcesManager {
 
     isBookmarked(resourceId) {
         const user = appState.getState('currentUser');
-        return user && user.bookmarked_resources && user.bookmarked_resources.includes(resourceId);
+        return user && user.bookmarked_resources && user.bookmarked_resources.some(resource => resource.id === resourceId);
     }
 
     attachResourceListeners(container) {
@@ -997,10 +735,10 @@ class ResourcesManager {
 
         // Bookmark buttons
         container.querySelectorAll('.bookmark-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', async (e) => {
                 e.stopPropagation();
                 const resourceId = btn.dataset.resourceId;
-                this.toggleBookmark(resourceId);
+                await this.toggleBookmark(resourceId);
             });
         });
 
@@ -1023,45 +761,32 @@ class ResourcesManager {
         const resource = this.resources.find(r => r.id === resourceId);
         if (!resource) return;
 
-        // Increment download count
-        resource.downloads++;
-
-        // Simulate download
+        // In a real app, this would trigger an actual file download from a secure URL
         authManager.showNotification(`Downloading "${resource.title}"...`, 'info');
-
-        // In a real app, this would trigger an actual file download
         setTimeout(() => {
             authManager.showNotification('Download completed!', 'success');
-        }, 2000);
-
-        // Re-render to show updated download count
-        this.renderResources();
+        }, 1500);
     }
 
-    toggleBookmark(resourceId) {
+    async toggleBookmark(resourceId) {
         const user = appState.getState('currentUser');
         if (!user) {
             authManager.showNotification('Please login to bookmark resources', 'warning');
             return;
         }
 
-        if (!user.bookmarked_resources) user.bookmarked_resources = [];
+        try {
+            const updatedResource = await apiRequest(`/api/resources/${resourceId}/bookmark`, 'POST');
+            const isBookmarked = updatedResource.bookmarked_by.some(u => u.id === user.id);
 
-        const isBookmarked = user.bookmarked_resources.includes(resourceId);
+            authManager.showNotification(isBookmarked ? 'Resource bookmarked!' : 'Bookmark removed', 'success');
 
-        if (isBookmarked) {
-            user.bookmarked_resources = user.bookmarked_resources.filter(id => id !== resourceId);
-            authManager.showNotification('Bookmark removed', 'info');
-        } else {
-            user.bookmarked_resources.push(resourceId);
-            authManager.showNotification('Resource bookmarked!', 'success');
+            // Refresh current user and resources
+            await authManager.fetchCurrentUser();
+            await this.loadResources();
+        } catch (error) {
+            authManager.showNotification(error.message || 'Failed to update bookmark', 'error');
         }
-
-        // Update state
-        appState.setState('currentUser', user);
-
-        // Re-render to show updated bookmark status
-        this.renderResources();
     }
 
     showResourceDetails(resourceId) {
@@ -1192,8 +917,19 @@ class ResourcesManager {
 // Library Manager
 class LibraryManager {
     constructor() {
-        this.books = sampleData.library_books;
-        this.filteredBooks = [...this.books];
+        this.books = [];
+        this.filteredBooks = [];
+        this.loadBooks();
+    }
+
+    async loadBooks() {
+        try {
+            this.books = await apiRequest('/api/library/books');
+            this.filterBooks();
+        } catch (error) {
+            console.error('Failed to load books:', error);
+            authManager.showNotification('Failed to load library books', 'error');
+        }
     }
 
     renderBooks(containerId = 'libraryGrid') {
@@ -1271,26 +1007,7 @@ class LibraryManager {
     }
 
     handleBookReservation(bookId) {
-        const user = appState.getState('currentUser');
-        if (!user) {
-            authManager.showNotification('Please login to reserve books', 'warning');
-            return;
-        }
-
-        const book = this.books.find(b => b.id === bookId);
-        if (!book || book.availability !== 'Available') {
-            authManager.showNotification('Book is not available for reservation', 'error');
-            return;
-        }
-
-        // Reserve book
-        book.availability = 'Reserved';
-        book.copies_available--;
-
-        authManager.showNotification(`"${book.title}" has been reserved for you!`, 'success');
-
-        // Re-render to show updated status
-        this.renderBooks();
+        authManager.showNotification('Book reservation is not yet implemented.', 'info');
     }
 
     showBookDetails(bookId) {
@@ -1407,10 +1124,10 @@ class ChatManager {
                 "Welcome! I'm PARTH AI, ready to help you navigate the Student Library Council services."
             ],
             events: {
-                upcoming: "Here are the upcoming events:
+                upcoming: () => "Here are the upcoming events:
 
 " + 
-                    sampleData.events.map(event => 
+                    eventsManager.events.map(event =>
                         `• ${event.title} - ${new Date(event.start_time).toLocaleDateString()}
   ${event.location}`
                     ).join('
@@ -2094,7 +1811,18 @@ class DashboardManager {
 // Form Manager
 class FormManager {
     constructor() {
-        this.forms = sampleData.forms;
+        this.forms = [];
+        this.loadForms();
+    }
+
+    async loadForms() {
+        try {
+            this.forms = await apiRequest('/api/forms/');
+            this.renderForms();
+        } catch (error) {
+            console.error('Failed to load forms:', error);
+            authManager.showNotification('Failed to load forms', 'error');
+        }
     }
 
     renderForms(containerId = 'formsGrid') {
@@ -2302,44 +2030,7 @@ class FormManager {
     }
 
     handleFormSubmission(form, formElement) {
-        const user = appState.getState('currentUser');
-        if (!user) {
-            authManager.showNotification('Please login to submit forms', 'warning');
-            return;
-        }
-
-        // Collect form data
-        const formData = new FormData(formElement);
-        const data = {};
-
-        for (const [key, value] of formData.entries()) {
-            data[key] = value;
-        }
-
-        // Handle rating fields
-        const ratingInputs = formElement.querySelectorAll('.rating-input');
-        ratingInputs.forEach(ratingInput => {
-            const hiddenInput = ratingInput.nextElementSibling;
-            if (hiddenInput && hiddenInput.type === 'hidden') {
-                const selectedRating = ratingInput.querySelector('.star-btn.selected');
-                data[hiddenInput.name] = selectedRating ? selectedRating.dataset.rating : '';
-            }
-        });
-
-        // Simulate form submission
-        setTimeout(() => {
-            // Increment form submission count
-            form.submissions++;
-
-            // Show success message
-            authManager.showNotification('Form submitted successfully!', 'success');
-
-            // Close modal
-            document.getElementById('modalOverlay').classList.remove('active');
-
-            // Re-render forms to show updated submission count
-            this.renderForms();
-        }, 1000);
+        authManager.showNotification('Form submission is not yet implemented.', 'info');
     }
 }
 
@@ -2347,40 +2038,43 @@ class FormManager {
 class ContentManager {
     constructor() {}
 
-    renderAnnouncementsForLanding() {
+    async renderAnnouncementsForLanding() {
         const container = document.getElementById('landingAnnouncements');
         if (!container) return;
 
-        const announcements = sampleData.announcements.slice(0, 3);
-
-        container.innerHTML = announcements.map(announcement => `
-            <div class="announcement-card ${announcement.priority}">
-                <div class="announcement-header">
-                    <div class="announcement-category">${announcement.category}</div>
-                    <div class="announcement-priority ${announcement.priority}">${announcement.priority}</div>
-                </div>
-                <div class="announcement-content">
-                    <h3>${announcement.title}</h3>
-                    <p>${announcement.content}</p>
-                    <div class="announcement-meta">
-                        <span class="author">By ${announcement.author}</span>
-                        <span class="date">${new Date(announcement.date).toLocaleDateString()}</span>
+        try {
+            const announcements = await apiRequest('/api/announcements/?limit=3');
+            container.innerHTML = announcements.map(announcement => `
+                <div class="announcement-card ${announcement.priority}">
+                    <div class="announcement-header">
+                        <div class="announcement-category">${announcement.category}</div>
+                        <div class="announcement-priority ${announcement.priority}">${announcement.priority}</div>
                     </div>
-                </div>
-                ${announcement.image ? `
-                    <div class="announcement-image">
-                        <img src="${announcement.image}" alt="${announcement.title}">
+                    <div class="announcement-content">
+                        <h3>${announcement.title}</h3>
+                        <p>${announcement.content}</p>
+                        <div class="announcement-meta">
+                            <span class="author">By ${announcement.author}</span>
+                            <span class="date">${new Date(announcement.date).toLocaleDateString()}</span>
+                        </div>
                     </div>
-                ` : ''}
-            </div>
-        `).join('');
+                    ${announcement.image ? `
+                        <div class="announcement-image">
+                            <img src="${announcement.image}" alt="${announcement.title}">
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        } catch (error) {
+            container.innerHTML = '<p>Could not load announcements.</p>';
+        }
     }
 
     renderEventsForLanding() {
         const container = document.getElementById('landingEvents');
         if (!container) return;
 
-        const featuredEvents = sampleData.events.slice(0, 3);
+        const featuredEvents = eventsManager.events.slice(0, 3);
 
         container.innerHTML = featuredEvents.map(event => `
             <div class="featured-event-card" data-event-id="${event.id}">
@@ -2399,7 +2093,7 @@ class ContentManager {
                         </div>
                         <div class="event-detail">
                             <i class="fas fa-users"></i>
-                            <span>${event.registered}/${event.capacity} registered</span>
+                            <span>${event.registrants.length}/${event.capacity} registered</span>
                         </div>
                     </div>
                     <div class="event-footer">
