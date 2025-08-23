@@ -1,7 +1,13 @@
 from fastapi import FastAPI
 from .database import engine
 from . import models
-from .api import auth, events, resources, library, announcements, forms, users
+from .api import auth
+from .api import events
+from .api import resources
+from .api import library
+from .api import announcements
+from .api import forms
+from .api import users
 
 # Create the database tables
 models.Base.metadata.create_all(bind=engine)

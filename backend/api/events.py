@@ -4,6 +4,7 @@ from typing import List
 from uuid import UUID
 from .. import schemas, models
 from ..database import SessionLocal
+from .auth import get_current_user
 
 router = APIRouter()
 
@@ -13,11 +14,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-# Placeholder for current user dependency
-def get_current_user(db: Session = Depends(get_db)):
-    # For now, return a dummy user. This will be replaced with real auth logic.
-    return db.query(models.User).first()
 
 @router.post("/", response_model=schemas.Event, status_code=status.HTTP_201_CREATED)
 def create_event(event: schemas.EventCreate, db: Session = Depends(get_db)):
